@@ -1,0 +1,132 @@
+
+<definitions
+        xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+        xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+        xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+        xmlns:flowable="http://flowable.org/bpmn"
+        targetNamespace="http://learning.com/bpmn">
+
+    <process id="leaveRequestProcess"
+             name="Leave Request Process"
+             isExecutable="true">
+
+        <startEvent id="startEvent"
+                    name="Start Leave Request"/>
+
+        <userTask id="submitLeaveTask"
+                  name="Submit Leave Request"/>
+
+        <userTask id="managerApprovalTask"
+                  name="Manager Approval"
+                  flowable:candidateGroups="managers"/>
+
+        <exclusiveGateway id="approvalGateway"
+                          name="Approval Decision"
+                          default="flowRejected"/>
+
+        <endEvent id="approvedEndEvent"
+                  name="Leave Approved"/>
+
+        <endEvent id="rejectedEndEvent"
+                  name="Leave Rejected"/>
+
+        <sequenceFlow id="flow1"
+                      sourceRef="startEvent"
+                      targetRef="submitLeaveTask"/>
+
+        <sequenceFlow id="flow2"
+                      sourceRef="submitLeaveTask"
+                      targetRef="managerApprovalTask"/>
+
+        <sequenceFlow id="flow3"
+                      sourceRef="managerApprovalTask"
+                      targetRef="approvalGateway"/>
+
+        <sequenceFlow id="flowApproved"
+                      sourceRef="approvalGateway"
+                      targetRef="approvedEndEvent">
+            <conditionExpression xsi:type="tFormalExpression">
+                ${approvalStatus == 'APPROVED'}
+            </conditionExpression>
+        </sequenceFlow>
+
+        <sequenceFlow id="flowRejected"
+                      sourceRef="approvalGateway"
+                      targetRef="rejectedEndEvent"/>
+
+    </process>
+
+    <bpmndi:BPMNDiagram id="BPMNDiagram_leave">
+        <bpmndi:BPMNPlane
+                id="BPMNPlane_leave"
+                bpmnElement="leaveRequestProcess">
+
+            <bpmndi:BPMNShape id="startEvent_di"
+                              bpmnElement="startEvent">
+                <dc:Bounds x="100" y="180" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="submitLeaveTask_di"
+                              bpmnElement="submitLeaveTask">
+                <dc:Bounds x="190" y="158" width="130" height="80"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="managerApprovalTask_di"
+                              bpmnElement="managerApprovalTask">
+                <dc:Bounds x="390" y="158" width="140" height="80"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="approvalGateway_di"
+                              bpmnElement="approvalGateway"
+                              isMarkerVisible="true">
+                <dc:Bounds x="610" y="173" width="50" height="50"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="approvedEndEvent_di"
+                              bpmnElement="approvedEndEvent">
+                <dc:Bounds x="800" y="100" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="rejectedEndEvent_di"
+                              bpmnElement="rejectedEndEvent">
+                <dc:Bounds x="800" y="280" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNEdge id="flow1_di"
+                             bpmnElement="flow1">
+                <di:waypoint x="136" y="198"/>
+                <di:waypoint x="190" y="198"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="flow2_di"
+                             bpmnElement="flow2">
+                <di:waypoint x="320" y="198"/>
+                <di:waypoint x="390" y="198"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="flow3_di"
+                             bpmnElement="flow3">
+                <di:waypoint x="530" y="198"/>
+                <di:waypoint x="610" y="198"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="flowApproved_di"
+                             bpmnElement="flowApproved">
+                <di:waypoint x="635" y="173"/>
+                <di:waypoint x="635" y="118"/>
+                <di:waypoint x="800" y="118"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="flowRejected_di"
+                             bpmnElement="flowRejected">
+                <di:waypoint x="635" y="223"/>
+                <di:waypoint x="635" y="298"/>
+                <di:waypoint x="800" y="298"/>
+            </bpmndi:BPMNEdge>
+
+        </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+
+</definitions>

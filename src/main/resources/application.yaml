@@ -1,0 +1,16 @@
+
+spring:
+  application:
+    name: leave-management
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/leave_management_db
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8080
+
+flowable:
+  database-schema-update: true
